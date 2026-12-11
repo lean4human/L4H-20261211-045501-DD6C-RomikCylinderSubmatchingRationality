@@ -30,9 +30,9 @@
         ],
         "locator": "Romik’s Conjecture One dot Twelve, restated in Conjecture Two dot Four and Equation Two dot One on printed page nine of the first arXiv version of On Romik’s rationality conjectures for critical percolation.",
         "path": "README.md",
-        "prior_credit": "Dan Romik is the proposer. The conjecture appears in his 2014 journal article. Melda Akyazi-Zavadski, Nathanaël Berestycki, and Sunil Chhita restated it and proved rational function dependence for nested arches on cylinders of strictly larger order.",
-        "revision": "8787a4ec7063e39335d2eecb74dd75e563a58ee9",
-        "sha256": "cf5fc0fd20a9b52b7da07a3983f81620154dbf390b40358ef63fef063dc52aa9"
+        "prior_credit": "Dan Romik is the proposer. The conjecture appears in his 2014 journal article. Melda Akyazi-Zavadski, Nathanaël Berestycki, and Sunil Chhita restated it and proved rational function dependence for nested arches on cylinders of strictly larger order. Remark One dot Five in the same arXiv version reports that Romik obtained a full solution with AI assistance, to be reported in forthcoming work. The full proof text has not been independently verified.",
+        "revision": "6ec9ffb1098fdb300acdef55c6fb492cf5b760ce",
+        "sha256": "5172fb29f916caec9bd5c3b78fb4d5b59b5d7d97ffbe02ab86de2c6aef53b392"
       },
       "state": "preparing",
       "target_digest": "3cf1ca593090f94056c3ccac7a0b472d9fe1a15cc3e0a915b46ffc583bba4897"
