@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045501-DD6C-RomikCylinderSubmatchingRationality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every noncrossing link pattern $\\Pi'$ of order $k$, is there an even polynomial $Q_{\\Pi'}\\in\\mathbb{Q}[X]$ of degree exactly $k(k+1)$, with every coefficient in $\\mathbb{Z}[1/2]$, such that for every cylinder size $N\\ge k$,\n$$\n\\mathbb{P}_{\\mathcal{C}_N}\\bigl(\\Pi'\\text{ is a submatching of }\\Pi_\\omega\\bigr)\n=\\frac{Q_{\\Pi'}(N)}{\\displaystyle\\prod_{j=1}^{k}(4N^2-j^2)^{k+1-j}}\\,?\n$$\nThe same polynomial must work at every such size, including $N=k$ for every positive order $k$.",
+          "title": "Romik’s cylinder submatching rationality conjecture",
+          "value": "The conjecture prescribes a single rational function of cylinder size for each noncrossing boundary link pattern. It specifies a denominator and requires an even numerator of exact degree with dyadic coefficients. The formula includes the smallest cylinder that accommodates the pattern."
+        },
+        "zh": {
+          "statement": "给定任意一个阶数为 $k$ 的非交叉连结型 $\\Pi'$，是否存在偶多项式 $Q_{\\Pi'}\\in\\mathbb{Q}[X]$，其次数恰为 $k(k+1)$，且所有系数都属于 $\\mathbb{Z}[1/2]$，使得对每个满足 $N\\ge k$ 的圆柱尺寸都有\n$$\n\\mathbb{P}_{\\mathcal{C}_N}\\bigl(\\Pi'\\text{ 是 }\\Pi_\\omega\\text{ 的子匹配}\\bigr)\n=\\frac{Q_{\\Pi'}(N)}{\\displaystyle\\prod_{j=1}^{k}(4N^2-j^2)^{k+1-j}}\\,?\n$$\n同一个多项式须适用于所有这些尺寸，正阶数时也包括 $N=k$。",
+          "title": "Romik 的圆柱环渗流子匹配概率有理性猜想",
+          "value": "猜想要求每个非交叉的边界连结型都对应一个关于圆柱尺寸的有理函数。它指定分母，并要求分子是次数恰好达到指定值、系数均为二进有理数的偶多项式。公式也适用于能容纳该连结型的最小圆柱。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dan Romik"
+        ],
+        "locator": "Romik’s Conjecture One dot Twelve, restated in Conjecture Two dot Four and Equation Two dot One on printed page nine of the first arXiv version of On Romik’s rationality conjectures for critical percolation.",
+        "path": "README.md",
+        "prior_credit": "Dan Romik is the proposer. The conjecture appears in his 2014 journal article. Melda Akyazi-Zavadski, Nathanaël Berestycki, and Sunil Chhita restated it and proved rational function dependence for nested arches on cylinders of strictly larger order.",
+        "revision": "8787a4ec7063e39335d2eecb74dd75e563a58ee9",
+        "sha256": "cf5fc0fd20a9b52b7da07a3983f81620154dbf390b40358ef63fef063dc52aa9"
+      },
+      "state": "preparing",
+      "target_digest": "3cf1ca593090f94056c3ccac7a0b472d9fe1a15cc3e0a915b46ffc583bba4897"
+    }
+  }
 }
