@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A link pattern $\\Pi'$ of order $k$ is a perfect matching of $\\{1,\\ldots,2k\\}$ represented by a fixed-point-free involution $\\pi'$. It is noncrossing if there are no $a<b<c<d$ with $\\pi'(a)=c$ and $\\pi'(b)=d$. It is a submatching of $\\Pi_\\omega$ if $\\pi_\\omega(i)=\\pi'(i)$ for every $1\\le i\\le 2k$. The ring $\\mathbb{Z}[1/2]$ consists of the rationals of the form $a/2^e$ with $a\\in\\mathbb{Z}$ and $e\\in\\mathbb{Z}_{\\ge 0}$. An even polynomial has only even powers of the variable. With the empty pattern at order zero, the constant polynomial $1$ gives the formula at every positive cylinder size.",
+      "id": "link-pattern",
+      "lean_fragment": "exact ∀ (k : ℕ) (partner : Fin (2 * k) → Fin (2 * k)),\n    Function.Involutive partner →\n    (∀ i, partner i ≠ i) →\n    (¬ ∃ a b c d : Fin (2 * k),\n      a < b ∧ b < c ∧ c < d ∧ partner a = c ∧ partner b = d) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every noncrossing link pattern $\\Pi'$ of order $k$, is there an even polynomial $Q_{\\Pi'}\\in\\mathbb{Q}[X]$ of degree exactly $k(k+1)$, with every coefficient in $\\mathbb{Z}[1/2]$, such that for every cylinder size $N\\ge k$,\n$$\n\\mathbb{P}_{\\mathcal{C}_N}\\bigl(\\Pi'\\text{ is a submatching of }\\Pi_\\omega\\bigr)\n=\\frac{Q_{\\Pi'}(N)}{\\displaystyle\\prod_{j=1}^{k}(4N^2-j^2)^{k+1-j}}\\,?\n$$\nThe same polynomial must work at every such size, including $N=k$ for every positive order $k$.",
+      "id": "uniform-polynomial-and-sizes",
+      "lean_fragment": "∃ Q : Polynomial ℚ,\n      Q ≠ 0 ∧\n      Q.natDegree = k * (k + 1) ∧\n      (∀ j : ℕ, Q.coeff (2 * j + 1) = 0) ∧\n      (∀ j : ℕ, ∃ (a : ℤ) (e : ℕ), Q.coeff j = (a : ℚ) / (2 : ℚ) ^ e) ∧\n      ∀ (N : ℕ), 1 ≤ N → ∀ (fits : k ≤ N),\n        let boundary : Fin (2 * k) → Fin (2 * N) :=\n          Fin.castLE (Nat.mul_le_mul_left 2 fits)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every noncrossing link pattern $\\Pi'$ of order $k$, is there an even polynomial $Q_{\\Pi'}\\in\\mathbb{Q}[X]$ of degree exactly $k(k+1)$, with every coefficient in $\\mathbb{Z}[1/2]$, such that for every cylinder size $N\\ge k$,",
+      "id": "nonzero-exact-degree",
+      "lean_fragment": "∃ Q : Polynomial ℚ,\n      Q ≠ 0 ∧\n      Q.natDegree = k * (k + 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A link pattern $\\Pi'$ of order $k$ is a perfect matching of $\\{1,\\ldots,2k\\}$ represented by a fixed-point-free involution $\\pi'$. It is noncrossing if there are no $a<b<c<d$ with $\\pi'(a)=c$ and $\\pi'(b)=d$. It is a submatching of $\\Pi_\\omega$ if $\\pi_\\omega(i)=\\pi'(i)$ for every $1\\le i\\le 2k$. The ring $\\mathbb{Z}[1/2]$ consists of the rationals of the form $a/2^e$ with $a\\in\\mathbb{Z}$ and $e\\in\\mathbb{Z}_{\\ge 0}$. An even polynomial has only even powers of the variable. With the empty pattern at order zero, the constant polynomial $1$ gives the formula at every positive cylinder size.",
+      "id": "even-polynomial",
+      "lean_fragment": "(∀ j : ℕ, Q.coeff (2 * j + 1) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A link pattern $\\Pi'$ of order $k$ is a perfect matching of $\\{1,\\ldots,2k\\}$ represented by a fixed-point-free involution $\\pi'$. It is noncrossing if there are no $a<b<c<d$ with $\\pi'(a)=c$ and $\\pi'(b)=d$. It is a submatching of $\\Pi_\\omega$ if $\\pi_\\omega(i)=\\pi'(i)$ for every $1\\le i\\le 2k$. The ring $\\mathbb{Z}[1/2]$ consists of the rationals of the form $a/2^e$ with $a\\in\\mathbb{Z}$ and $e\\in\\mathbb{Z}_{\\ge 0}$. An even polynomial has only even powers of the variable. With the empty pattern at order zero, the constant polynomial $1$ gives the formula at every positive cylinder size.",
+      "id": "dyadic-coefficients",
+      "lean_fragment": "(∀ j : ℕ, ∃ (a : ℤ) (e : ℕ), Q.coeff j = (a : ℚ) / (2 : ℚ) ^ e) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $N$, the semi-infinite cylinder $\\mathcal{C}_N$ has circumference $2N$ and lattice vertex set $(\\mathbb{Z}/(2N\\mathbb{Z}))\\times\\mathbb{Z}_{\\ge 0}$. In the completely packed $O(1)$ loop model, each square independently receives one of the two noncrossing pairings of adjacent side midpoints, with probability $1/2$ each. Join the pairings at each shared side midpoint, including across the periodic seam. The resulting paths pair the bottom boundary midpoints almost surely. Label those midpoints $1,\\ldots,2N$ in cyclic order from a fixed origin, and write $\\pi_\\omega$ for the partner map of the random matching $\\Pi_\\omega$.",
+      "id": "cylinder-geometry",
+      "lean_fragment": "let Plaquette := Fin (2 * N) × Fin (h + 1)\n          -- The four ports are north, east, south and west in that order.\n          let Port := Plaquette × Fin 4\n          let bottom : Fin (2 * k) → Port := fun i => ((boundary i, 0), 2)\n          let occurs : (Plaquette → Bool) → Prop := fun ω =>\n            let inside : Port → Port → Prop := fun u v =>\n              u.1 = v.1 ∧\n                (if ω u.1 = true then\n                  (u.2 = 0 ∧ v.2 = 1) ∨ (u.2 = 2 ∧ v.2 = 3)\n                else\n                  (u.2 = 0 ∧ v.2 = 3) ∨ (u.2 = 1 ∧ v.2 = 2))\n            let east : Port → Port → Prop := fun u v =>\n              u.2 = 1 ∧ v.2 = 3 ∧ u.1.2 = v.1.2 ∧\n                (u.1.1.val + 1) % (2 * N) = v.1.1.val\n            let north : Port → Port → Prop := fun u v =>\n              u.2 = 0 ∧ v.2 = 2 ∧ u.1.1 = v.1.1 ∧ u.1.2.val + 1 = v.1.2.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $N$, the semi-infinite cylinder $\\mathcal{C}_N$ has circumference $2N$ and lattice vertex set $(\\mathbb{Z}/(2N\\mathbb{Z}))\\times\\mathbb{Z}_{\\ge 0}$. In the completely packed $O(1)$ loop model, each square independently receives one of the two noncrossing pairings of adjacent side midpoints, with probability $1/2$ each. Join the pairings at each shared side midpoint, including across the periodic seam. The resulting paths pair the bottom boundary midpoints almost surely. Label those midpoints $1,\\ldots,2N$ in cyclic order from a fixed origin, and write $\\pi_\\omega$ for the partner map of the random matching $\\Pi_\\omega$.",
+      "id": "local-pairings-and-law",
+      "lean_fragment": "let occurs : (Plaquette → Bool) → Prop := fun ω =>\n            let inside : Port → Port → Prop := fun u v =>\n              u.1 = v.1 ∧\n                (if ω u.1 = true then\n                  (u.2 = 0 ∧ v.2 = 1) ∨ (u.2 = 2 ∧ v.2 = 3)\n                else\n                  (u.2 = 0 ∧ v.2 = 3) ∨ (u.2 = 1 ∧ v.2 = 2))\n            let east : Port → Port → Prop := fun u v =>\n              u.2 = 1 ∧ v.2 = 3 ∧ u.1.2 = v.1.2 ∧\n                (u.1.1.val + 1) % (2 * N) = v.1.1.val\n            let north : Port → Port → Prop := fun u v =>\n              u.2 = 0 ∧ v.2 = 2 ∧ u.1.1 = v.1.1 ∧ u.1.2.val + 1 = v.1.2.val\n            let forward : Port → Port → Prop :=\n              fun u v => inside u v ∨ east u v ∨ north u v\n            let adjacent : Port → Port → Prop := fun u v => forward u v ∨ forward v u\n            ∀ i, Relation.ReflTransGen adjacent (bottom i) (bottom (partner i))\n          let configurations : Finset (Plaquette → Bool) := Finset.univ\n          ((configurations.filter occurs).card : ℝ) / (configurations.card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A link pattern $\\Pi'$ of order $k$ is a perfect matching of $\\{1,\\ldots,2k\\}$ represented by a fixed-point-free involution $\\pi'$. It is noncrossing if there are no $a<b<c<d$ with $\\pi'(a)=c$ and $\\pi'(b)=d$. It is a submatching of $\\Pi_\\omega$ if $\\pi_\\omega(i)=\\pi'(i)$ for every $1\\le i\\le 2k$. The ring $\\mathbb{Z}[1/2]$ consists of the rationals of the form $a/2^e$ with $a\\in\\mathbb{Z}$ and $e\\in\\mathbb{Z}_{\\ge 0}$. An even polynomial has only even powers of the variable. With the empty pattern at order zero, the constant polynomial $1$ gives the formula at every positive cylinder size.",
+      "id": "submatching-event",
+      "lean_fragment": "let boundary : Fin (2 * k) → Fin (2 * N) :=\n          Fin.castLE (Nat.mul_le_mul_left 2 fits)\n        -- A height index h counts the bottom h + 1 rows, starting at row zero.\n        let prefixProbability : ℕ → ℝ := fun h =>\n          let Plaquette := Fin (2 * N) × Fin (h + 1)\n          -- The four ports are north, east, south and west in that order.\n          let Port := Plaquette × Fin 4\n          let bottom : Fin (2 * k) → Port := fun i => ((boundary i, 0), 2)\n          let occurs : (Plaquette → Bool) → Prop := fun ω =>\n            let inside : Port → Port → Prop := fun u v =>\n              u.1 = v.1 ∧\n                (if ω u.1 = true then\n                  (u.2 = 0 ∧ v.2 = 1) ∨ (u.2 = 2 ∧ v.2 = 3)\n                else\n                  (u.2 = 0 ∧ v.2 = 3) ∨ (u.2 = 1 ∧ v.2 = 2))\n            let east : Port → Port → Prop := fun u v =>\n              u.2 = 1 ∧ v.2 = 3 ∧ u.1.2 = v.1.2 ∧\n                (u.1.1.val + 1) % (2 * N) = v.1.1.val\n            let north : Port → Port → Prop := fun u v =>\n              u.2 = 0 ∧ v.2 = 2 ∧ u.1.1 = v.1.1 ∧ u.1.2.val + 1 = v.1.2.val\n            let forward : Port → Port → Prop :=\n              fun u v => inside u v ∨ east u v ∨ north u v\n            let adjacent : Port → Port → Prop := fun u v => forward u v ∨ forward v u\n            ∀ i, Relation.ReflTransGen adjacent (bottom i) (bottom (partner i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathbb{P}_{\\mathcal{C}_N}\\bigl(\\Pi'\\text{ is a submatching of }\\Pi_\\omega\\bigr)\n=\\frac{Q_{\\Pi'}(N)}{\\displaystyle\\prod_{j=1}^{k}(4N^2-j^2)^{k+1-j}}\\,?\n$$",
+      "id": "denominator",
+      "lean_fragment": "let denominator : ℚ := (Finset.Icc 1 k).prod fun j =>\n          (4 * (N : ℚ) ^ 2 - (j : ℚ) ^ 2) ^ (k + 1 - j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every noncrossing link pattern $\\Pi'$ of order $k$, is there an even polynomial $Q_{\\Pi'}\\in\\mathbb{Q}[X]$ of degree exactly $k(k+1)$, with every coefficient in $\\mathbb{Z}[1/2]$, such that for every cylinder size $N\\ge k$,\n$$\n\\mathbb{P}_{\\mathcal{C}_N}\\bigl(\\Pi'\\text{ is a submatching of }\\Pi_\\omega\\bigr)\n=\\frac{Q_{\\Pi'}(N)}{\\displaystyle\\prod_{j=1}^{k}(4N^2-j^2)^{k+1-j}}\\,?\n$$\nThe same polynomial must work at every such size, including $N=k$ for every positive order $k$.",
+      "id": "probability-identity",
+      "lean_fragment": "∀ i, Relation.ReflTransGen adjacent (bottom i) (bottom (partner i))\n          let configurations : Finset (Plaquette → Bool) := Finset.univ\n          ((configurations.filter occurs).card : ℝ) / (configurations.card : ℝ)\n        let denominator : ℚ := (Finset.Icc 1 k).prod fun j =>\n          (4 * (N : ℚ) ^ 2 - (j : ℚ) ^ 2) ^ (k + 1 - j)\n        Filter.Tendsto prefixProbability Filter.atTop\n          (nhds ((Q.eval (N : ℚ) / denominator : ℚ) : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A link pattern $\\Pi'$ of order $k$ is a perfect matching of $\\{1,\\ldots,2k\\}$ represented by a fixed-point-free involution $\\pi'$. It is noncrossing if there are no $a<b<c<d$ with $\\pi'(a)=c$ and $\\pi'(b)=d$. It is a submatching of $\\Pi_\\omega$ if $\\pi_\\omega(i)=\\pi'(i)$ for every $1\\le i\\le 2k$. The ring $\\mathbb{Z}[1/2]$ consists of the rationals of the form $a/2^e$ with $a\\in\\mathbb{Z}$ and $e\\in\\mathbb{Z}_{\\ge 0}$. An even polynomial has only even powers of the variable. With the empty pattern at order zero, the constant polynomial $1$ gives the formula at every positive cylinder size.",
+      "id": "empty-pattern",
+      "lean_fragment": "∀ i, Relation.ReflTransGen adjacent (bottom i) (bottom (partner i))\n          let configurations : Finset (Plaquette → Bool) := Finset.univ\n          ((configurations.filter occurs).card : ℝ) / (configurations.card : ℝ)\n        let denominator : ℚ := (Finset.Icc 1 k).prod fun j =>\n          (4 * (N : ℚ) ^ 2 - (j : ℚ) ^ 2) ^ (k + 1 - j)\n        Filter.Tendsto prefixProbability Filter.atTop\n          (nhds ((Q.eval (N : ℚ) / denominator : ℚ) : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6ec9ffb1098fdb300acdef55c6fb492cf5b760ce",
+  "reading": {
+    "en": {
+      "contribution": "The target describes the probability by increasing finite prefixes of the plaquette model and retains one numerator per noncrossing pattern. It encodes the prescribed denominator and the exact degree, evenness and dyadic coefficients of the numerator.",
+      "credit": "Dan Romik’s cylinder conjecture is stated in the second arXiv version of Connectivity patterns in loop percolation, part one, as Conjecture One dot Twelve. The journal article appeared in twenty fourteen. Melda Akyazi-Zavadski, Nathanaël Berestycki and Sunil Chhita restated the conjecture and proved rational function dependence for nested arches on strictly larger cylinders. In Remark One dot Five they report that Romik obtained a full solution with AI assistance and refer to work in preparation.",
+      "motivation": "Submatching probabilities describe how critical loop interfaces pair consecutive points on the cylinder boundary. The conjecture asks for their exact dependence on cylinder size, including the smallest size that fits the pattern.",
+      "statement": "For every noncrossing link pattern $\\Pi'$ of order $k$, is there an even polynomial $Q_{\\Pi'}\\in\\mathbb{Q}[X]$ of degree exactly $k(k+1)$, with every coefficient in $\\mathbb{Z}[1/2]$, such that for every cylinder size $N\\ge k$,\n$$\n\\mathbb{P}_{\\mathcal{C}_N}\\bigl(\\Pi'\\text{ is a submatching of }\\Pi_\\omega\\bigr)\n=\\frac{Q_{\\Pi'}(N)}{\\displaystyle\\prod_{j=1}^{k}(4N^2-j^2)^{k+1-j}}\\,?\n$$\nThe same polynomial must work at every such size, including $N=k$ for every positive order $k$.",
+      "title": "Romik’s cylinder submatching rationality conjecture"
+    },
+    "zh": {
+      "contribution": "冻结目标用递增的有限方格前缀刻画概率，并要求每个非交叉连结型共用一个分子。它保留指定的分母，以及分子的确切次数、偶性和二进有理系数条件。",
+      "credit": "Dan Romik 的圆柱猜想见于《环渗流中的连结型》第一篇 arXiv 第二版的猜想一点十二，期刊论文发表于二零一四年。Melda Akyazi-Zavadski、Nathanaël Berestycki 和 Sunil Chhita 重述此题，并证明严格较大的圆柱上嵌套拱概率的有理函数依赖。他们在注一点五记载 Romik 借助人工智能获得完整解答，相关论文正在准备。",
+      "motivation": "子匹配概率描述临界环模型的界面怎样连接圆柱边界上连续的点。猜想要求精确刻画这个概率如何依赖圆柱尺寸，其中包括恰能容纳给定连结型的最小圆柱。",
+      "statement": "给定任意一个阶数为 $k$ 的非交叉连结型 $\\Pi'$，是否存在偶多项式 $Q_{\\Pi'}\\in\\mathbb{Q}[X]$，其次数恰为 $k(k+1)$，且所有系数都属于 $\\mathbb{Z}[1/2]$，使得对每个满足 $N\\ge k$ 的圆柱尺寸都有\n$$\n\\mathbb{P}_{\\mathcal{C}_N}\\bigl(\\Pi'\\text{ 是 }\\Pi_\\omega\\text{ 的子匹配}\\bigr)\n=\\frac{Q_{\\Pi'}(N)}{\\displaystyle\\prod_{j=1}^{k}(4N^2-j^2)^{k+1-j}}\\,?\n$$\n同一个多项式须适用于所有这些尺寸，正阶数时也包括 $N=k$。",
+      "title": "Romik 的圆柱环渗流子匹配概率有理性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045501-DD6C-RomikCylinderSubmatchingRationality",
+  "review_scope": {
+    "boundary_cases": "For positive order the size may equal the order. At size one the two periodic horizontal adjacencies are between distinct facing ports. At order zero the full event and the empty product both have value one and the constant polynomial one gives the formula for every positive size.",
+    "correspondence": {
+      "conclusion": "There is a single nonzero even numerator polynomial for each pattern, of the stated exact degree and with dyadic rational coefficients. Its quotient by the prescribed product gives the probability at every allowed size.",
+      "correspondence": "The zero-based finite type preserves the linear order of the first boundary labels. Symmetric finite-port reachability realizes the prescribed matchings, and the increasing finite-prefix probabilities give the same cylinder event.",
+      "definitions": "Finite noncrossing perfect matchings use involutions of a cyclically ordered initial block. The cylinder uses the two uniform plaquette pairings, with periodic horizontal glue and no periodic vertical glue.",
+      "hypotheses": "The partner map is an involution without fixed points or alternating endpoints. The cylinder size is positive and at least the pattern order.",
+      "reviewer": "site-review-IgvcjflFs7WaiLM4IZdM1juND1jQ9AGdc0iYmSrCcps",
+      "scope": "The frozen proposition asks whether Romik’s general cylinder conjecture holds at every admissible size. The later paper proves rational function dependence for nested arches on strictly larger cylinders and reports that Romik obtained a full solution. The report refers to forthcoming work for the proof.",
+      "source_statement": "Conjecture One dot Twelve and Equation Fourteen on page twenty-two of the second arXiv version of Dan Romik’s Connectivity patterns in loop percolation, part one. Sections One dot Four and One dot Five define the cylinder and the submatching event. The first arXiv version of On Romik’s rationality conjectures for critical percolation restates this as Conjecture Two dot Four and Equation Two dot One on page nine."
+    },
+    "dependencies": "Sections One dot Four and One dot Five of Romik’s preprint specify the equivalent plaquette representation, submatching and almost sure finiteness of paths. Sections Two dot One and Two dot Two of the restatement specify the independent fair plaquette law and boundary labels. Continuity from below identifies the prefix limit with the full event. The Lean target imports Mathlib.",
+    "domains": "Orders and sizes are natural numbers, boundary indices range over finite increasing initial segments, coefficients are rational, and probability limits are real.",
+    "nonvacuity": "Adjacent pairs supply matching patterns at every positive order. There are infinitely many admissible sizes, and the Boolean configuration space contains a constant assignment at every finite cutoff.",
+    "preparer": "site-publication-6ec9ffb1098fdb300acdef55c6fb492cf5b760ce",
+    "reviewer": "site-review-IgvcjflFs7WaiLM4IZdM1juND1jQ9AGdc0iYmSrCcps",
+    "source_sha256": "5172fb29f916caec9bd5c3b78fb4d5b59b5d7d97ffbe02ab86de2c6aef53b392",
+    "target_digest": "3cf1ca593090f94056c3ccac7a0b472d9fe1a15cc3e0a915b46ffc583bba4897"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dan Romik"
+    ],
+    "locator": "Romik’s Conjecture One dot Twelve, restated in Conjecture Two dot Four and Equation Two dot One on printed page nine of the first arXiv version of On Romik’s rationality conjectures for critical percolation.",
+    "path": "README.md",
+    "prior_credit": "Dan Romik is the proposer. The conjecture appears in his 2014 journal article. Melda Akyazi-Zavadski, Nathanaël Berestycki, and Sunil Chhita restated it and proved rational function dependence for nested arches on cylinders of strictly larger order. Remark One dot Five in the same arXiv version reports that Romik obtained a full solution with AI assistance, to be reported in forthcoming work. The full proof text has not been independently verified.",
+    "revision": "6ec9ffb1098fdb300acdef55c6fb492cf5b760ce",
+    "sha256": "5172fb29f916caec9bd5c3b78fb4d5b59b5d7d97ffbe02ab86de2c6aef53b392"
+  },
+  "source_digest": "5172fb29f916caec9bd5c3b78fb4d5b59b5d7d97ffbe02ab86de2c6aef53b392",
+  "sources": {
+    "README.md": {
+      "sha256": "5172fb29f916caec9bd5c3b78fb4d5b59b5d7d97ffbe02ab86de2c6aef53b392"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (k : ℕ) (partner : Fin (2 * k) → Fin (2 * k)),\n    Function.Involutive partner →\n    (∀ i, partner i ≠ i) →\n    (¬ ∃ a b c d : Fin (2 * k),\n      a < b ∧ b < c ∧ c < d ∧ partner a = c ∧ partner b = d) →\n    ∃ Q : Polynomial ℚ,\n      Q ≠ 0 ∧\n      Q.natDegree = k * (k + 1) ∧\n      (∀ j : ℕ, Q.coeff (2 * j + 1) = 0) ∧\n      (∀ j : ℕ, ∃ (a : ℤ) (e : ℕ), Q.coeff j = (a : ℚ) / (2 : ℚ) ^ e) ∧\n      ∀ (N : ℕ), 1 ≤ N → ∀ (fits : k ≤ N),\n        let boundary : Fin (2 * k) → Fin (2 * N) :=\n          Fin.castLE (Nat.mul_le_mul_left 2 fits)\n        -- A height index h counts the bottom h + 1 rows, starting at row zero.\n        let prefixProbability : ℕ → ℝ := fun h =>\n          let Plaquette := Fin (2 * N) × Fin (h + 1)\n          -- The four ports are north, east, south and west in that order.\n          let Port := Plaquette × Fin 4\n          let bottom : Fin (2 * k) → Port := fun i => ((boundary i, 0), 2)\n          let occurs : (Plaquette → Bool) → Prop := fun ω =>\n            let inside : Port → Port → Prop := fun u v =>\n              u.1 = v.1 ∧\n                (if ω u.1 = true then\n                  (u.2 = 0 ∧ v.2 = 1) ∨ (u.2 = 2 ∧ v.2 = 3)\n                else\n                  (u.2 = 0 ∧ v.2 = 3) ∨ (u.2 = 1 ∧ v.2 = 2))\n            let east : Port → Port → Prop := fun u v =>\n              u.2 = 1 ∧ v.2 = 3 ∧ u.1.2 = v.1.2 ∧\n                (u.1.1.val + 1) % (2 * N) = v.1.1.val\n            let north : Port → Port → Prop := fun u v =>\n              u.2 = 0 ∧ v.2 = 2 ∧ u.1.1 = v.1.1 ∧ u.1.2.val + 1 = v.1.2.val\n            let forward : Port → Port → Prop :=\n              fun u v => inside u v ∨ east u v ∨ north u v\n            let adjacent : Port → Port → Prop := fun u v => forward u v ∨ forward v u\n            ∀ i, Relation.ReflTransGen adjacent (bottom i) (bottom (partner i))\n          let configurations : Finset (Plaquette → Bool) := Finset.univ\n          ((configurations.filter occurs).card : ℝ) / (configurations.card : ℝ)\n        let denominator : ℚ := (Finset.Icc 1 k).prod fun j =>\n          (4 * (N : ℚ) ^ 2 - (j : ℚ) ^ 2) ^ (k + 1 - j)\n        Filter.Tendsto prefixProbability Filter.atTop\n          (nhds ((Q.eval (N : ℚ) / denominator : ℚ) : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "3cf1ca593090f94056c3ccac7a0b472d9fe1a15cc3e0a915b46ffc583bba4897"
+  },
+  "target_id": "proposition"
+}
