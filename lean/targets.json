@@ -24,6 +24,30 @@
           "value": "猜想要求每个非交叉的边界连结型都对应一个关于圆柱尺寸的有理函数。它指定分母，并要求分子是次数恰好达到指定值、系数均为二进有理数的偶多项式。公式也适用于能容纳该连结型的最小圆柱。"
         }
       },
+      "review": {
+        "boundary_cases": "For positive order the size may equal the order. At size one the two periodic horizontal adjacencies are between distinct facing ports. At order zero the full event and the empty product both have value one and the constant polynomial one gives the formula for every positive size.",
+        "correspondence": {
+          "conclusion": "There is a single nonzero even numerator polynomial for each pattern, of the stated exact degree and with dyadic rational coefficients. Its quotient by the prescribed product gives the probability at every allowed size.",
+          "correspondence": "The zero-based finite type preserves the linear order of the first boundary labels. Symmetric finite-port reachability realizes the prescribed matchings, and the increasing finite-prefix probabilities give the same cylinder event.",
+          "definitions": "Finite noncrossing perfect matchings use involutions of a cyclically ordered initial block. The cylinder uses the two uniform plaquette pairings, with periodic horizontal glue and no periodic vertical glue.",
+          "hypotheses": "The partner map is an involution without fixed points or alternating endpoints. The cylinder size is positive and at least the pattern order.",
+          "reviewer": "site-review-IgvcjflFs7WaiLM4IZdM1juND1jQ9AGdc0iYmSrCcps",
+          "scope": "The frozen proposition asks whether Romik’s general cylinder conjecture holds at every admissible size. The later paper proves rational function dependence for nested arches on strictly larger cylinders and reports that Romik obtained a full solution. The report refers to forthcoming work for the proof.",
+          "source_statement": "Conjecture One dot Twelve and Equation Fourteen on page twenty-two of the second arXiv version of Dan Romik’s Connectivity patterns in loop percolation, part one. Sections One dot Four and One dot Five define the cylinder and the submatching event. The first arXiv version of On Romik’s rationality conjectures for critical percolation restates this as Conjecture Two dot Four and Equation Two dot One on page nine."
+        },
+        "dependencies": "Sections One dot Four and One dot Five of Romik’s preprint specify the equivalent plaquette representation, submatching and almost sure finiteness of paths. Sections Two dot One and Two dot Two of the restatement specify the independent fair plaquette law and boundary labels. Continuity from below identifies the prefix limit with the full event. The Lean target imports Mathlib.",
+        "domains": "Orders and sizes are natural numbers, boundary indices range over finite increasing initial segments, coefficients are rational, and probability limits are real.",
+        "evidence": {
+          "audit_sha256": "0fb1d711045335fadec7d5dd6042656ce7906be40f18c8bbd55f9773e58161f8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9653a878209fd3af95a64526271314b45f5180b5edc5a967b375d4148686d7d3"
+        },
+        "nonvacuity": "Adjacent pairs supply matching patterns at every positive order. There are infinitely many admissible sizes, and the Boolean configuration space contains a constant assignment at every finite cutoff.",
+        "preparer": "site-publication-6ec9ffb1098fdb300acdef55c6fb492cf5b760ce",
+        "reviewer": "site-review-IgvcjflFs7WaiLM4IZdM1juND1jQ9AGdc0iYmSrCcps",
+        "source_sha256": "5172fb29f916caec9bd5c3b78fb4d5b59b5d7d97ffbe02ab86de2c6aef53b392",
+        "target_digest": "3cf1ca593090f94056c3ccac7a0b472d9fe1a15cc3e0a915b46ffc583bba4897"
+      },
       "source": {
         "authors": [
           "Dan Romik"
@@ -34,7 +58,7 @@
         "revision": "6ec9ffb1098fdb300acdef55c6fb492cf5b760ce",
         "sha256": "5172fb29f916caec9bd5c3b78fb4d5b59b5d7d97ffbe02ab86de2c6aef53b392"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3cf1ca593090f94056c3ccac7a0b472d9fe1a15cc3e0a915b46ffc583bba4897"
     }
   }
